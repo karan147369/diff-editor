@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            margin-top: 30px;
+            display: flex;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2px;
+            justify-content: space-between;
+        }
+        /* .textarea{
+            width: 100%;
+        } */
+         textarea{
+            height: 90vh;
+            width: 30vw;
+         }
+        .result{
+            width: 30vw;
+            border: 1px solid black;
+            
+        }
+        /* .linenumber{
+            border: 1px solid green;
+           
+            
+            position: absolute;
+            top: 110px;
+            display: flex !important;
+            flex-direction: column;
+            flex-shrink: 0;
+            box-sizing: border-box;
+
+            overflow-x: hidden;
+            overflow-y: auto;
+            height: 60vh;
+    
+        }
+        #oldtext{
+            padding-left: 15px;
+            line-height: 20px;
+            padding-top: 0;
+        }
+        .oldtext-container{
+            display: flex;
+        } */
+body {
+    font-family: sans-serif;
+    padding: 20px;
+    overflow-x:hidden;
+  }
+
+  .editor-container {
+    display: flex;
+    width: 600px;
+    height: 600px;          /* fixed height */
+    border: 1px solid #ccc;
+    font-family: monospace; /* same font for both */
+    font-size: 14px;
+    line-height: 1.4;       /* identical line-height */
+  }
+
+  .line-numbers {
+    box-sizing: border-box;
+    width: 30px;
+    padding: 8px 4px;
+    /* border-right: 1px solid #ccc; */
+    background: #f4f4f4;
+    text-align: right;
+    user-select: none;
+    overflow: hidden;       /* no own scrollbar */
+    white-space: pre;      /* respect \n like textarea */
+    text-align: center;
+  }
+
+  textarea {
+    box-sizing: border-box;
+    flex: 1;
+    padding: 8px;
+    border: none;
+    outline: none;
+    resize: none;
+    height: 100%;
+    overflow-y: scroll;     /* single scrollbar */
+    overflow-x: auto;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    white-space: pre;       /* no soft wrapping */
+    overflow-wrap: normal;
+  }
+  #result{
+    width: 100%;
+  }
+    </style>
+</head>
+<body>
+    <button onclick="buttonClick()">Click</button>
+    <div class="container">
+        <!-- <div class="oldtext-container">
+            <div class="linenumber"></div>
+            <textarea id="oldtext" onchange="buttonClick(); addLineNumber()"></textarea>
+        </div> -->
+        <!-- <div><textarea id="newtext" onchange="buttonClick()"></textarea></div> -->
+        <div class="editor-container">
+            <div class="line-numbers" id="lineNumbers-old">1</div>
+            <textarea id="oldtext" wrap="off"></textarea>
+        </div>
+
+        <div class="editor-container">
+            <div class="line-numbers" id="lineNumbers-new">1</div>
+            <textarea id="newtext" wrap="off"></textarea>
+        </div>
+
+
+        <div class="editor-container">
+            <div class="line-numbers" id="lineNumbers-result">1</div>
+            <textarea id="result" wrap="off"></textarea>
+        </div>
+    </div>
+    
+    <script src ='./script.js'></script>
+    <script>
+        const textarea_old = document.getElementById("oldtext");
+        const lineNumbers_old = document.getElementById("lineNumbers-old");
+
+        const textarea_new = document.getElementById("newtext");
+        const lineNumbers_new = document.getElementById("lineNumbers-new");
+
+        const textarea_res = document.getElementById("result");
+        const lineNumbers_res = document.getElementById("lineNumbers-result");
+
+        function updateLineNumbers() {
+            const lines_old = textarea_old.value.split("\n").length;
+            lineNumbers_old.textContent = Array.from({ length: lines_old }, (_, i) => i + 1).join("\n");
+
+            const lines_new = textarea_new.value.split("\n").length;
+            lineNumbers_new.textContent = Array.from({ length: lines_new }, (_, i) => i + 1).join("\n");
+
+
+        }
+
+        textarea_old.addEventListener("input", updateLineNumbers);
+        textarea_new.addEventListener("input", updateLineNumbers);
+
+        textarea_old.addEventListener("scroll", () => {
+            lineNumbers_old.scrollTop = textarea_old.scrollTop; // keep them in sync
+            lineNumbers_new.scrollTop = textarea_old.scrollTop;
+            textarea_new.scrollTop = textarea_old.scrollTop;
+        });
+        textarea_new.addEventListener("scroll", () => {
+            lineNumbers_new.scrollTop = textarea_new.scrollTop; // keep them in sync
+            lineNumbers_old.scrollTop = textarea_new.scrollTop;
+            textarea_old.scrollTop = textarea_new.scrollTop;
+        });
+
+  updateLineNumbers();
+</script>
+</body>
+</html>
